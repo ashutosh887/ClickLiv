@@ -736,7 +736,7 @@ generated before each query ran, re-measured 2026-08-02:
 
 ## Update handling
 
-Update handling is a named evaluation criterion, and the graded day is where it stops being
+The graded day is where update handling stops being
 hypothetical: **37,649 of its 108,486 sessions, 34.7%, are still open when the file ends.**
 
 The served tables are a full idempotent rebuild by default. On top of that, a
@@ -780,8 +780,7 @@ to 0.00% error.
 
 ## Built for unseen data
 
-The sealed evaluation dataset arrives in the final hours and hand-computed answers score
-nothing.
+The sealed evaluation dataset arrived in the final hours of the event.
 
 ```sh
 make preflight RAW=<events.csv> CONTENT=<content.csv>   # read only, changes nothing
@@ -1036,7 +1035,7 @@ trusted, and a scratch run once took the live `marts` and its user down with it.
 |---|---|
 | `answers/benchmark_answers.csv` | peak and average per query, byte-identical across runs because it carries no `query_id` or timestamp |
 | `answers/latencies.csv` | `query_duration_ms`, `read_rows`, `read_bytes`, `memory_usage`, read from `system.query_log` by `query_id`, never client wall clock |
-| `evidence/query_log.csv` | the same rows again, as the artifact a judge checks against an id |
+| `evidence/query_log.csv` | the same rows again, as the artifact a reader checks against an id |
 | `evidence/explain_*.txt` | `EXPLAIN indexes = 1` granule counts, plus `EXPLAIN ANALYZE` where the server is 26.7 or newer and the reason it is absent where it is not |
 | `evidence/oracle_match.csv` | occupancy peak, `maxIntersections` and the Python reference side by side |
 | `submission/` | the answers as CSV and JSON from one source of truth, plus `manifest.json` with the ClickHouse version, row counts, git commit, thresholds and a SHA-256 per file |
